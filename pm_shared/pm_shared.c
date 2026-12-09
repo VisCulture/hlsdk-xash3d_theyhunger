@@ -1,3 +1,5 @@
+/* Modified 2026-12 by VisCulture for Lambda1VR Teleport Comfort Version (unofficial):
+   ducking with the button completes instantly (comfort in VR). */
 /***
 *
 *	Copyright (c) 1996-2002, Valve LLC. All rights reserved.
@@ -2102,7 +2104,9 @@ void PM_Duck( void )
 			if( pmove->bInDuck )
 			{
 				// Finish ducking immediately if duck time is over or not on ground or player is crouching
-				if( ( (float)pmove->flDuckTime / 1000.0 <= ( 1.0 - TIME_TO_DUCK ) ) || ( pmove->onground == -1 )  || (nButtonPressed & IN_CROUCH ) )
+				// Lambda1VR: also when ducking with the button. The 0.4 s eased drop of the view is
+				// uncomfortable in VR, so the duck happens at once (the client blinks the view to hide it).
+				if( ( (float)pmove->flDuckTime / 1000.0 <= ( 1.0 - TIME_TO_DUCK ) ) || ( pmove->onground == -1 )  || (nButtonPressed & IN_CROUCH ) || ( pmove->cmd.buttons & IN_DUCK ) )
 				{
 					pmove->usehull = 1;
 					if ( pmove->cmd.buttons & IN_DUCK )
